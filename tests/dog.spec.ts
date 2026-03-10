@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('E2E tests', () => {
-    test('dog image is retrieved successfully on page load', async ({ page }) => {
+    test('3) dog image is retrieved successfully on page load', async ({ page }) => {
         const responsePromise = page.waitForResponse(response =>
             response.url().includes('/api/dogs/random') && response.status() === 200
         );
@@ -19,7 +19,7 @@ test.describe('E2E tests', () => {
         expect(src?.startsWith('https://')).toBe(true);
     });
 
-    test('dog image is retrieved successfully when button is clicked', async ({ page }) => {
+    test('4) dog image is retrieved successfully when button is clicked', async ({ page }) => {
         await page.goto('http://localhost:5173/');
         await page.waitForResponse(response =>
             response.url().includes('/api/dogs/random') && response.status() === 200
@@ -42,7 +42,7 @@ test.describe('E2E tests', () => {
         expect(src?.startsWith('https://')).toBe(true);
     });
 
-    test('displays error message when API call fails', async ({ page }) => {
+    test('5) displays error message when API call fails', async ({ page }) => {
         await page.route('**/api/dogs/random', route => route.abort());
         await page.goto('http://localhost:5173/');
 

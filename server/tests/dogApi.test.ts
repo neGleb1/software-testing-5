@@ -3,7 +3,7 @@ import request from 'supertest';
 import app from '../index';
 
 describe('GET /api/dogs/random', () => {
-    it('should return a random dog image', async () => {
+    it('1) should return a random dog image', async () => {
         const res = await request(app).get('/api/dogs/random');
 
         expect(res.status).toBe(200);
@@ -15,7 +15,7 @@ describe('GET /api/dogs/random', () => {
 });
 
 describe('Invalid routes', () => {
-    it('should return 404 and correct error message for invalid route', async () => {
+    it('2) should return 404 and correct error message for invalid route', async () => {
         const res = await request(app).get('/api/dogs/invalid');
 
         expect(res.status).toBe(404);
